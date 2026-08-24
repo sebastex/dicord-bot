@@ -8,6 +8,7 @@
  *
  *   pnpm --filter db smoke
  */
+import "./load-env";
 import { db } from "./client";
 import {
   guilds,
