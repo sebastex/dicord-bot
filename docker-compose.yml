@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: dcp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dcp
+      POSTGRES_PASSWORD: dcp_dev_password
+      POSTGRES_DB: dcp
+    ports:
+      - "5433:5432"
+    volumes:
+      - dcp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dcp -d dcp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dcp-pgdata:

@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# esbuild ships a postinstall that fetches a native binary. pnpm already
+# installs the correct @esbuild/<platform> optional package, so drizzle-kit
+# runs fine without it — declining the script keeps `pnpm install` quiet and
+# avoids executing a network-fetching postinstall we do not need.
+allowBuilds:
+  esbuild: false

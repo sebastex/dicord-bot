@@ -1,0 +1,29 @@
+{
+  "name": "discord-community-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter dashboard --filter bot dev",
+    "dev:dashboard": "pnpm --filter dashboard dev",
+    "dev:bot": "pnpm --filter bot dev",
+    "build": "pnpm --filter dashboard build",
+    "start": "pnpm --parallel --filter dashboard --filter bot start",
+    "preflight": "pnpm --filter bot preflight",
+    "deploy-commands": "pnpm --filter bot deploy-commands",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter db generate",
+    "db:migrate": "pnpm --filter db migrate",
+    "db:studio": "pnpm --filter db studio",
+    "db:smoke": "pnpm --filter db smoke",
+    "set-plan": "pnpm --filter db set-plan",
+    "typecheck": "pnpm --filter db --filter dashboard --filter bot typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

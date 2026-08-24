@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/**
+ * Discord's own palette, used as the base design system.
+ *
+ * Per the UI principles doc: an owner should never feel a context switch
+ * between Discord and this dashboard, so these are Discord's real surface and
+ * semantic colours rather than an invented brand palette. Brand colour is
+ * reserved for the logo and accents.
+ */
+@theme {
+  /* Surfaces, darkest to lightest */
+  --color-surface-rail: #1e1f22; /* server rail / deepest chrome */
+  --color-surface-nav: #2b2d31; /* sidebar navigation */
+  --color-surface: #313338; /* main content background */
+  --color-surface-raised: #383a40; /* cards, hovered rows */
+  --color-surface-input: #1e1f22; /* inputs sit darker, as in Discord */
+  --color-surface-overlay: #111214; /* modals, popovers */
+
+  /* Text */
+  --color-content: #f2f3f5; /* headings */
+  --color-content-secondary: #dbdee1; /* body */
+  --color-content-muted: #b5bac1; /* labels */
+  --color-content-faint: #949ba4; /* hints, placeholders */
+
+  /* Brand + semantic state */
+  --color-blurple: #5865f2;
+  --color-blurple-hover: #4752c4;
+  --color-blurple-active: #3c45a5;
+  --color-success: #23a55a;
+  --color-success-hover: #1a8245;
+  --color-danger: #f23f43;
+  --color-danger-hover: #da373c;
+  --color-warning: #f0b232;
+  --color-link: #00a8fc;
+
+  --color-border: #3f4147;
+  --color-border-strong: #4e5058;
+
+  /* Discord uses gg sans; fall back through the common system stack. */
+  --font-sans: "gg sans", "Noto Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Component shapes — Discord's ~8px corner language */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+
+  /* Motion: 150–200ms. Snappy, never sluggish. */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+
+/**
+ * The dashboard is dark-first because Discord is. Light theme is deliberately
+ * out of scope for v1 rather than half-done.
+ */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-content-secondary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Discord-style thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-rail) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-surface-rail);
+  border-radius: var(--radius-pill);
+}
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* Visible focus ring on every interactive element — matching Discord's
+   visuals must not mean regressing below its accessibility bar. */
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Skeleton loading shimmer. The UI doc calls for skeleton screens rather than
+   spinners, since that is Discord's own pattern and reads as more native. */
+@keyframes dcp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.skeleton {
+  animation: dcp-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--color-surface-raised);
+  border-radius: var(--radius-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
