@@ -7,11 +7,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter dashboard --filter bot dev",
+    "dev": "pnpm --parallel --no-bail --filter dashboard --filter bot dev",
     "dev:dashboard": "pnpm --filter dashboard dev",
     "dev:bot": "pnpm --filter bot dev",
     "build": "pnpm --filter dashboard build",
-    "start": "pnpm --parallel --filter dashboard --filter bot start",
+    "start": "pnpm --parallel --no-bail --filter dashboard --filter bot start",
     "preflight": "pnpm --filter bot preflight",
     "deploy-commands": "pnpm --filter bot deploy-commands",
     "db:up": "docker compose up -d",

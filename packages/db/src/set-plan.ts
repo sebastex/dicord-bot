@@ -8,6 +8,7 @@
  *
  *   pnpm set-plan <guildId> <free|pro|premium>
  */
+import "./load-env";
 import { db } from "./client";
 import { guilds } from "./schema/index";
 import { eq } from "drizzle-orm";

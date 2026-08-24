@@ -75,6 +75,11 @@ pnpm dev:dashboard        # http://localhost:3000
 pnpm dev:bot
 ```
 
+On Windows, double-click `start.bat` instead: it installs dependencies on first run, starts the
+bundled Postgres if Docker is available, migrates, builds the dashboard for production, and runs
+both apps — no terminal required. For a production run from the command line, `pnpm build` then
+`pnpm start` does the same without the interactive prompts.
+
 Register slash commands — pass a guild id while developing, since global registration can take
 up to an hour to propagate:
 

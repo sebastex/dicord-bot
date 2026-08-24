@@ -5,6 +5,7 @@
  * CLI's spinner does not terminate cleanly on Windows, leaving migrations
  * unapplied. This exits with a real status code, so CI can depend on it.
  */
+import "./load-env";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
