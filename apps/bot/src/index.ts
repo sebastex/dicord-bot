@@ -60,4 +60,14 @@ async function shutdown(signal: string): Promise<void> {
 process.on("SIGINT", () => void shutdown("SIGINT"));
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
 
-await client.login(env.discordToken);
+try {
+  await client.login(env.discordToken);
+} catch (error) {
+  // An unwrapped rejection here would print a raw discord.js/undici stack
+  // trace and take the whole `pnpm start` process group down with it
+  // (including the dashboard, when the two run together). Fail with one
+  // readable line and point at the tool that actually diagnoses the cause.
+  console.error(`Could not sign in to Discord: ${(error as Error).message ?? error}`);
+  console.error("Run `pnpm preflight` to check credentials and connectivity.");
+  process.exit(1);
+}

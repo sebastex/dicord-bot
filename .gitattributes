@@ -4,3 +4,7 @@
 # Lockfiles and generated SQL are noisy in diffs and never hand-edited.
 pnpm-lock.yaml linguist-generated=true -diff
 packages/db/drizzle/meta/** linguist-generated=true -diff
+
+# cmd.exe is far stricter about line endings than any shell here - force CRLF
+# regardless of what the checkout platform's core.autocrlf is set to.
+*.bat text eol=crlf
